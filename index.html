@@ -1,60 +1,8 @@
 <html>
-    <body style="margin: 0">
-        <canvas id="c"></canvas>
-        <h1 id="s" style="position: absolute; top: 0; left: 5"></h1>
-        <h1 id="h" style="position: absolute; top: 0; right: 5"></h1>
-        <script>
-            let c = document.getElementById("c");
-            let w = window;
-            let wi = w.innerWidth;
-            let he = w.innerHeight;
-            let lt = 0;
-            let b = [];
-            let ctx = c.getContext("2d");
-            let u = wi / 10;
-            let x = 0;
-            let sc = 0;
-            let hs = localStorage.getItem('h') ?? 0
-            let ls = 0
-            setInterval(() => b.push({ x: Math.random() * 9 * u, y: -100, e: true }), 500);
-            function s(ts) {
-                let d = ts - lt;
-                b = b.map((v) => {
-                    v.y += 0.005 * u * d;
-                    return v;
-                });
-                lt = ts;
-                b = b.filter((v) => v.e);
-                c.width = wi;
-                c.height = he;
-                addEventListener("mousemove", (m) => {
-                    x = m.clientX;
-                });
-
-                ctx.fillStyle = "red";
-                b.forEach((v) => {
-                    ctx.fillRect(v.x, v.y, u / 2, u / 2);
-                    if (v.y + u / 2 > he - 80 && v.y < he - 80 + u / 2 && v.x + u / 2 > x - u / 2 && v.x < x + u / 2) {
-                        v.e = false;
-                        sc++;
-                    }
-                    if (v.y > he) {
-                        b = []
-                        ls = sc
-                        if (sc > hs) {
-                            localStorage.setItem('h',sc)
-                            hs = sc
-                        }
-                        sc = 0
-                    }
-                });
-                ctx.fillStyle = "blue";
-                ctx.fillRect(x - u / 2, he - 80, u, u / 2);
-                document.getElementById("s").innerText = `${sc}`;
-                document.getElementById("h").innerText = `High: ${hs}\nLast: ${ls}`;
-                requestAnimationFrame(s);
-            }
-            requestAnimationFrame(s);
-        </script>
-    </body>
+<body style=margin:0>
+<canvas id=c></canvas>
+<h1 id=s style=position:absolute;top:0;left:5></h1>
+<h1 id=h style=position:absolute;top:0;right:5></h1>
+<script>let c=document.getElementById("c"),w=window,wi=w.innerWidth,he=w.innerHeight,lt=0,b=[],ctx=c.getContext("2d"),u=wi/10,x=0,sc=0,hs=localStorage.getItem("h")??0,ls=0;function s(e){let t=e-lt;b=b.map((e=>(e.y+=.005*u*t,e))),lt=e,b=b.filter((e=>e.e)),c.width=wi,c.height=he,addEventListener("mousemove",(e=>{x=e.clientX})),ctx.fillStyle="red",b.forEach((e=>{ctx.fillRect(e.x,e.y,u/2,u/2),e.y+u/2>he-80&&e.y<he-80+u/2&&e.x+u/2>x-u/2&&e.x<x+u/2&&(e.e=!1,sc++),e.y>he&&(b=[],ls=sc,sc>hs&&(localStorage.setItem("h",sc),hs=sc),sc=0)})),ctx.fillStyle="blue",ctx.fillRect(x-u/2,he-80,u,u/2),document.getElementById("s").innerText=`${sc}`,document.getElementById("h").innerText=`High: ${hs}\nLast: ${ls}`,requestAnimationFrame(s)}setInterval((()=>b.push({x:9*Math.random()*u,y:-100,e:!0})),500),requestAnimationFrame(s)</script>
+</body>
 </html>
